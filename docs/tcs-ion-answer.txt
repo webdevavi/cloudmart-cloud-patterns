@@ -1,0 +1,46 @@
+IHC - Cloud Architecture (CA)
+Modular Assignment 4 (Assignment No. 6 - Cloud Design Patterns)
+Student Name: Avinash Kumar
+
+LINKS TO DELIVERABLES
+- Live Deployed PaaS Prototype (Vercel + Neon Lakebase Postgres): https://cloudmart-cloud-patterns.vercel.app
+- GitHub Repository (Source Code, Dockerfiles, Compose, Nginx, IAM/ASG Configs, Load Tests): https://github.com/webdevavi/cloudmart-cloud-patterns
+- Detailed Submission Report (PDF uploaded separately): Avinash_Kumar_IHC_Modular_Assignment4.pdf
+
+1. ARCHITECTURE AND DESIGN PATTERN MAPPING
+CloudMart replaces a legacy single-process e-commerce monolith with stateless microservices deployed behind an API Gateway and Application Load Balancer, backed by managed PostgreSQL 18 (Lakebase Postgres on Neon, aws-ap-southeast-1) and Vercel Serverless PaaS (sin1).
+
+Patterns implemented directly in code:
+- Microservices: Split into catalogue-service (port 4001), orders-service (port 5001), and api-gateway (port 3000) following 12-Factor App principles (externalized env vars, stateless execution, stdout JSON logging, graceful SIGTERM shutdown).
+- API Gateway: Central entry point (/api/v1/*) handling routing, sliding-window rate limiting, JWT RBAC verification, and telemetry collection.
+- CQRS and Cache-Aside: Order writes validate stock, decrement products, and insert into the normalized orders table, then synchronize a denormalized order_read_projection table so dashboard reads require zero JOINs. Catalogue reads use a 5-second TTL read cache.
+- Retry with Exponential Backoff and Jitter: Retries transient 5xx/network faults up to 3 attempts (120 ms base delay with exponential growth and jitter) while skipping 4xx client errors.
+- Circuit Breaker: State machine (CLOSED -> OPEN -> HALF_OPEN) opening after 4 consecutive upstream faults for a 12-second cooldown, returning graceful degraded responses or HTTP 202 queued order fallbacks until recovery.
+
+2. PAAS CONFIGURATION AND DATASET INTEGRATION
+All three brief datasets are integrated into Lakebase Postgres on Neon (project orange-brook-24814226, aws-ap-southeast-1), using the pooled endpoint (-pooler) for application traffic and the direct endpoint for schema migrations:
+- Dataset 1 (Product Catalogue CSV): 30 SKUs across 5 categories and 3 warehouses (BLR-WH1, DEL-WH2, MUM-WH3) loaded idempotently from data/product_catalogue.csv via POST /api/v1/catalogue/ingest.
+- Dataset 2 (Customer Orders REST API): Real-time POST /api/v1/orders writes updating inventory, orders, and order_read_projection.
+- Dataset 3 (User Behaviour JSON Logs): 40 clickstream events loaded from data/user_behaviour_logs.json via POST /api/v1/analytics/ingest-logs to compute live funnel metrics (68.8% add-to-cart rate, 50.0% checkout conversion).
+
+3. DOCKER MICROSERVICES AND CI/CD
+Each service ships with a two-stage node:22-alpine Dockerfile running under a dedicated non-root user (appuser) with an HTTP HEALTHCHECK. docker-compose.yml runs an Nginx Application Load Balancer on an external edge-net bridge forwarding to gateway, 2 catalogue replicas, 2 orders replicas, and postgres:16-alpine inside an internal backend-net bridge, with cap_drop: [ALL], no-new-privileges:true, and 0.50 CPU / 256 MB RAM limits. Dockerrun.aws.json provides AWS Elastic Beanstalk multi-container parity, and infra/ci/github-actions-ci-cd.yml defines the automated test, Docker build, and Compose smoke-test pipeline.
+
+4. LOAD BALANCING, AUTO-SCALING, AND BENCHMARK RESULTS
+Load testing was executed with scripts/load-test.js (Locust equivalent provided in scripts/locustfile.py) using a mixed read/write workload across 12 concurrent virtual users:
+- Live Cloud PaaS (Vercel sin1 co-located with Neon aws-ap-southeast-1): 150 requests, 10.86 RPS sustained (peak 70 RPS), 0.00% error rate, 113 ms p50 latency, automatically distributed across 7 concurrent serverless instances. Moving Vercel compute from iad1 (US East) to sin1 (Singapore) cut median latency from 4,900 ms to 113 ms (43x reduction).
+- Local Multi-Replica Auto-Scaling Cluster: 8,061 requests in 12.43 s, 648.51 RPS sustained (peak 789 RPS), 0.00% error rate, p50 = 12 ms, p95 = 26 ms. The auto-scaler scaled out from 4 to 6 replicas at 211.9 RPS and from 6 to 8 replicas at 634.2 RPS, with round-robin balancing across cat-1..4 and ord-1..4.
+
+5. SECURITY, RBAC, AND ACCESS CONTROL
+HMAC-SHA256 JWT tokens enforce three roles (customer, operator, admin) with constant-time signature checks and audit logging into audit_logs. Live verification confirmed HTTP 401 on unauthenticated ingestion, HTTP 403 when a customer attempts CSV ingestion, and HTTP 201 on valid orders. Least-privilege AWS IAM role policies are included in infra/aws/iam-policies.json.
+
+6. DASHBOARD AND COST OPTIMISATION
+The live operations dashboard at https://cloudmart-cloud-patterns.vercel.app displays KPI cards, catalogue search/filtering, real-time order placement, behaviour funnel bars, RBAC role switching, and interactive fault-injection controls to trip and reset the circuit breaker.
+
+Cost comparison for a mid-sized workload (~1.5M monthly requests):
+- Legacy peak-sized monolith VMs + managed DB: ~$435/month
+- AWS Elastic Beanstalk (Graviton t4g ASG) + RDS + ALB: ~$86/month (80% lower)
+- Implemented prototype (Vercel Hobby + Neon Free with scale-to-zero): $0/month
+- Production serverless scale-up (Vercel Pro + Neon Launch): ~$44/month (90% lower)
+
+Scale-to-zero database compute, CQRS read caching, region co-location (sin1 + aws-ap-southeast-1), and 256 MB Alpine containers eliminate idle waste while preserving automatic burst capacity.
