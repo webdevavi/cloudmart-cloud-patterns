@@ -1,0 +1,31 @@
+sku,name,category,price_inr,stock,warehouse,rating
+CM-EL-101,Noise-Cancelling Wireless Headphones,Electronics,4999,84,BLR-WH1,4.6
+CM-EL-102,USB-C 65W GaN Fast Charger,Electronics,1899,210,BLR-WH1,4.7
+CM-EL-103,Mechanical Keyboard 75% Hot-Swap,Electronics,5499,45,DEL-WH2,4.8
+CM-EL-104,27-inch IPS 144Hz Monitor,Electronics,18999,19,MUM-WH3,4.5
+CM-EL-105,Portable NVMe SSD 1TB,Electronics,7999,62,BLR-WH1,4.7
+CM-EL-106,Ergonomic Vertical Wireless Mouse,Electronics,2299,130,DEL-WH2,4.4
+CM-EL-107,1080p Autofocus Desk Webcam,Electronics,3199,77,MUM-WH3,4.3
+CM-EL-108,Bluetooth 5.3 Compact Speaker,Electronics,2499,115,BLR-WH1,4.5
+CM-HM-201,Pour-Over Borosilicate Coffee Dripper,Home,1299,95,MUM-WH3,4.6
+CM-HM-202,LED Desk Lamp with Dimmer,Home,1799,140,DEL-WH2,4.4
+CM-HM-203,Insulated Stainless Travel Flask 750ml,Home,999,240,BLR-WH1,4.7
+CM-HM-204,Bamboo Monitor Riser Stand,Home,2199,58,DEL-WH2,4.5
+CM-HM-205,HEPA Desktop Air Purifier,Home,6499,31,DEL-WH2,4.6
+CM-HM-206,Ceramic Electric Kettle 1.5L,Home,2799,64,MUM-WH3,4.3
+CM-AP-301,Cotton Pique Polo T-Shirt (Navy),Apparel,1199,190,MUM-WH3,4.2
+CM-AP-302,Lightweight Water-Resistant Windbreaker,Apparel,2899,72,DEL-WH2,4.5
+CM-AP-303,Stretch Chino Trousers (Charcoal),Apparel,1999,112,BLR-WH1,4.4
+CM-AP-304,Breathable Running Sneakers,Apparel,3799,53,MUM-WH3,4.6
+CM-AP-305,Merino Blend Crew Socks (Pack of 3),Apparel,699,310,BLR-WH1,4.5
+CM-AP-306,Fleece Zip Hoodie (Olive),Apparel,2199,88,DEL-WH2,4.6
+CM-AC-401,16-inch Padded Laptop Backpack,Accessories,3299,96,BLR-WH1,4.7
+CM-AC-402,RFID-Blocking Leather Bifold Wallet,Accessories,1499,165,MUM-WH3,4.4
+CM-AC-403,Braided USB-C to C Cable 2m,Accessories,499,420,BLR-WH1,4.6
+CM-AC-404,Aluminium Foldable Laptop Stand,Accessories,1599,145,DEL-WH2,4.5
+CM-AC-405,Hard-Shell Tech Organiser Pouch,Accessories,1199,122,MUM-WH3,4.6
+CM-AC-406,Blue-Light Filtering Computer Glasses,Accessories,1399,108,BLR-WH1,4.3
+CM-FT-501,Non-Slip TPE Yoga Mat 6mm,Fitness,1299,134,MUM-WH3,4.5
+CM-FT-502,Adjustable Resistance Bands Set,Fitness,899,205,DEL-WH2,4.4
+CM-FT-503,Smart Body Composition Scale,Fitness,2199,67,BLR-WH1,4.5
+CM-FT-504,Weighted Speed Jump Rope,Fitness,749,178,MUM-WH3,4.3

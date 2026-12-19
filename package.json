@@ -1,0 +1,31 @@
+{
+  "name": "cloudmart-cloud-patterns",
+  "version": "1.0.0",
+  "description": "Cloud-native e-commerce modernisation prototype implementing Microservices, CQRS, API Gateway, Load Balancing, Auto-Scaling, Retry, Circuit Breaker, and RBAC.",
+  "main": "services/gateway/server.js",
+  "scripts": {
+    "start": "node services/gateway/server.js",
+    "start:catalogue": "node services/catalogue-service/server.js",
+    "start:orders": "node services/orders-service/server.js",
+    "ingest": "node scripts/ingest-data.js",
+    "loadtest": "node scripts/load-test.js",
+    "test": "node tests/integration.test.js"
+  },
+  "keywords": [
+    "cloud-architecture",
+    "microservices",
+    "cqrs",
+    "circuit-breaker",
+    "docker",
+    "paas"
+  ],
+  "author": "Avinash Kumar",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.4",
+    "pg": "^8.13.1"
+  }
+}

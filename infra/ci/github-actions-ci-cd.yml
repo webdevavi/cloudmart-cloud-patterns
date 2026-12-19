@@ -1,0 +1,68 @@
+name: CloudMart CI/CD — Test & Docker Microservices Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-verify-containers:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run integration test suite (CQRS, RBAC, Retry, Circuit Breaker)
+        run: npm test
+
+      - name: Build multi-service Docker images
+        run: |
+          docker build -t cloudmart-catalogue:ci -f services/catalogue-service/Dockerfile .
+          docker build -t cloudmart-orders:ci -f services/orders-service/Dockerfile .
+          docker build -t cloudmart-gateway:ci -f services/gateway/Dockerfile .
+          docker images | grep cloudmart
+
+      - name: Boot Docker Compose stack (Nginx ALB + Gateway + 4 Service Replicas + Postgres)
+        run: |
+          docker compose up -d --build
+          sleep 12
+          docker compose ps
+
+      - name: Smoke-test live containerised endpoints via Nginx Load Balancer
+        run: |
+          curl -sf http://127.0.0.1:8080/api/v1/health | tee /tmp/health.json
+          TOKEN=$(curl -sf -X POST http://127.0.0.1:8080/api/v1/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"role":"admin"}' | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(d.token)")
+          curl -sf -X POST http://127.0.0.1:8080/api/v1/catalogue/ingest \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{}'
+          curl -sf -X POST http://127.0.0.1:8080/api/v1/analytics/ingest-logs \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{}'
+          curl -sf "http://127.0.0.1:8080/api/v1/catalogue?limit=5"
+          curl -sf -X POST http://127.0.0.1:8080/api/v1/orders \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"sku":"CM-EL-101","quantity":1}'
+          # Verify RBAC denies customer on admin CSV ingest
+          CUST_TOKEN=$(curl -sf -X POST http://127.0.0.1:8080/api/v1/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"role":"customer"}' | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(d.token)")
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:8080/api/v1/catalogue/ingest \
+            -H "Authorization: Bearer $CUST_TOKEN" -H "Content-Type: application/json" -d '{}')
+          echo "Customer ingest HTTP status: $STATUS"
+          test "$STATUS" -eq 403
+
+      - name: Tear down Docker Compose stack
+        if: always()
+        run: docker compose down -v

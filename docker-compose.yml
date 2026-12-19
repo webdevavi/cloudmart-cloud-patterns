@@ -1,0 +1,159 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cloudmart
+      POSTGRES_USER: cloudmart
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cloudmart_dev_pass}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudmart -d cloudmart"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - backend-net
+
+  catalogue-1:
+    build:
+      context: .
+      dockerfile: services/catalogue-service/Dockerfile
+    environment:
+      PORT: 4001
+      INSTANCE_ID: catalogue-docker-1
+      DATABASE_URL: ${DATABASE_URL:-postgresql://cloudmart:cloudmart_dev_pass@postgres:5432/cloudmart}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    networks:
+      - backend-net
+
+  catalogue-2:
+    build:
+      context: .
+      dockerfile: services/catalogue-service/Dockerfile
+    environment:
+      PORT: 4001
+      INSTANCE_ID: catalogue-docker-2
+      DATABASE_URL: ${DATABASE_URL:-postgresql://cloudmart:cloudmart_dev_pass@postgres:5432/cloudmart}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    networks:
+      - backend-net
+
+  orders-1:
+    build:
+      context: .
+      dockerfile: services/orders-service/Dockerfile
+    environment:
+      PORT: 5001
+      INSTANCE_ID: orders-docker-1
+      DATABASE_URL: ${DATABASE_URL:-postgresql://cloudmart:cloudmart_dev_pass@postgres:5432/cloudmart}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    networks:
+      - backend-net
+
+  orders-2:
+    build:
+      context: .
+      dockerfile: services/orders-service/Dockerfile
+    environment:
+      PORT: 5001
+      INSTANCE_ID: orders-docker-2
+      DATABASE_URL: ${DATABASE_URL:-postgresql://cloudmart:cloudmart_dev_pass@postgres:5432/cloudmart}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    networks:
+      - backend-net
+
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    environment:
+      GATEWAY_PORT: 3000
+      MANAGE_LOCAL_WORKERS: "false"
+      JWT_SECRET: ${JWT_SECRET:-cloudmart-docker-jwt-secret}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://cloudmart:cloudmart_dev_pass@postgres:5432/cloudmart}
+      CATALOGUE_UPSTREAMS: http://catalogue-1:4001,http://catalogue-2:4001
+      ORDERS_UPSTREAMS: http://orders-1:5001,http://orders-2:5001
+    depends_on:
+      catalogue-1:
+        condition: service_healthy
+      catalogue-2:
+        condition: service_healthy
+      orders-1:
+        condition: service_healthy
+      orders-2:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - backend-net
+      - edge-net
+
+  nginx-lb:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      gateway:
+        condition: service_healthy
+    networks:
+      - edge-net
+
+networks:
+  edge-net:
+    driver: bridge
+  backend-net:
+    driver: bridge
+    internal: true
+
+volumes:
+  pgdata:

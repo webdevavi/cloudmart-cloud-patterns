@@ -1,0 +1,53 @@
+{
+  "Description": "Least-privilege IAM role policies for CloudMart microservices",
+  "Roles": {
+    "CatalogueServiceRole": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "ReadCatalogueCsvFromObjectStorage",
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:ListBucket"],
+          "Resource": [
+            "arn:aws:s3:::cloudmart-raw-datasets",
+            "arn:aws:s3:::cloudmart-raw-datasets/catalogue/*"
+          ]
+        },
+        {
+          "Sid": "EmitMetricsAndLogs",
+          "Effect": "Allow",
+          "Action": ["logs:CreateLogStream", "logs:PutLogEvents", "cloudwatch:PutMetricData"],
+          "Resource": "*"
+        }
+      ]
+    },
+    "OrdersServiceRole": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "ReadBehaviourLogsBucket",
+          "Effect": "Allow",
+          "Action": ["s3:GetObject"],
+          "Resource": ["arn:aws:s3:::cloudmart-raw-datasets/behaviour-logs/*"]
+        },
+        {
+          "Sid": "PublishOrderEventsToQueue",
+          "Effect": "Allow",
+          "Action": ["sqs:SendMessage", "sqs:GetQueueUrl"],
+          "Resource": ["arn:aws:sqs:ap-southeast-1:000000000000:cloudmart-orders-dlq"]
+        }
+      ]
+    },
+    "GatewayExecutionRole": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "ReadJwtSigningSecret",
+          "Effect": "Allow",
+          "Action": ["secretsmanager:GetSecretValue"],
+          "Resource": ["arn:aws:secretsmanager:ap-southeast-1:000000000000:secret:cloudmart/jwt-secret*"]
+        }
+      ]
+    }
+  }
+}

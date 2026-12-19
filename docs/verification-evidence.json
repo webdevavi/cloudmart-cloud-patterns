@@ -1,0 +1,64 @@
+[
+  {
+    "title": "1. RBAC Enforcement — Unauthenticated Request (401)",
+    "req": "POST https://cloudmart-cloud-patterns.vercel.app/api/v1/catalogue/ingest (no Authorization header)",
+    "status": 401,
+    "body": {
+      "error": "Authentication required. Request a JWT from POST /api/v1/auth/login."
+    }
+  },
+  {
+    "title": "2. RBAC Enforcement — Least-Privilege Block (403)",
+    "req": "POST https://cloudmart-cloud-patterns.vercel.app/api/v1/catalogue/ingest (role=customer)",
+    "status": 403,
+    "body": {
+      "error": "Forbidden: role 'customer' lacks permission 'catalogue:ingest'.",
+      "requiredPermission": "catalogue:ingest",
+      "yourRole": "customer"
+    }
+  },
+  {
+    "title": "3. CQRS Command Write — Real-Time Order Placement (201)",
+    "req": "POST https://cloudmart-cloud-patterns.vercel.app/api/v1/orders { sku: \"CM-EL-102\", quantity: 1 }",
+    "status": 201,
+    "instance": "vercel-fn-sin1-dhk3",
+    "body": {
+      "source": "cqrs-command-write",
+      "instanceId": "vercel-fn-sin1-dhk3",
+      "order": {
+        "order_id": "ORD-MXTVPPZE-AD27",
+        "customer_id": "cust-101",
+        "sku": "CM-EL-102",
+        "product_name": "USB-C 65W GaN Fast Charger",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price_inr": 1899,
+        "total_inr": 1899,
+        "status": "CONFIRMED",
+        "region": "sin1",
+        "created_at": "2026-12-19T03:50:14.474Z"
+      },
+      "attempts": 1,
+      "circuitState": "CLOSED"
+    }
+  },
+  {
+    "title": "4. Fault Injection — Retry Backoff & Circuit Breaker (CLOSED → OPEN → CLOSED)",
+    "req": "POST /api/v1/system/chaos { failRate: 1.0 } → 5x GET /api/v1/orders → reset",
+    "status": 200,
+    "body": {
+      "probes": [
+        "#1: HTTP 200 | state=CLOSED | degraded=true | vercel-fn-sin1-dhk3",
+        "#2: HTTP 200 | state=CLOSED | degraded=true | vercel-fn-sin1-dhk3",
+        "#3: HTTP 200 | state=CLOSED | degraded=true | vercel-fn-sin1-dhk3",
+        "#4: HTTP 200 | state=OPEN | degraded=true | vercel-fn-sin1-dhk3",
+        "#5: HTTP 200 | state=OPEN | degraded=true | vercel-fn-sin1-dhk3"
+      ],
+      "postRecovery": {
+        "status": 200,
+        "circuitState": "CLOSED",
+        "ordersReturned": 2
+      }
+    }
+  }
+]

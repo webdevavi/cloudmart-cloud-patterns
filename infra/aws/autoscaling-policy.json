@@ -1,0 +1,41 @@
+{
+  "AutoScalingGroupName": "cloudmart-microservices-asg",
+  "MinSize": 2,
+  "MaxSize": 6,
+  "DesiredCapacity": 2,
+  "HealthCheckType": "ELB",
+  "HealthCheckGracePeriod": 45,
+  "TargetTrackingPolicies": [
+    {
+      "PolicyName": "scale-on-cpu-utilization",
+      "PredefinedMetricType": "ASGAverageCPUUtilization",
+      "TargetValue": 65.0,
+      "ScaleOutCooldown": 30,
+      "ScaleInCooldown": 120
+    },
+    {
+      "PolicyName": "scale-on-alb-requests",
+      "PredefinedMetricType": "ALBRequestCountPerTarget",
+      "TargetValue": 500.0,
+      "ScaleOutCooldown": 30,
+      "ScaleInCooldown": 120
+    }
+  ],
+  "CloudWatchAlarms": [
+    {
+      "AlarmName": "cloudmart-high-5xx-rate",
+      "MetricName": "HTTPCode_Target_5XX_Count",
+      "Threshold": 10,
+      "PeriodSeconds": 60,
+      "EvaluationPeriods": 2
+    },
+    {
+      "AlarmName": "cloudmart-p95-latency-breach",
+      "MetricName": "TargetResponseTime",
+      "ExtendedStatistic": "p95",
+      "Threshold": 0.4,
+      "PeriodSeconds": 60,
+      "EvaluationPeriods": 2
+    }
+  ]
+}

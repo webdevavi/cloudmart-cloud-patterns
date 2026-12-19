@@ -1,0 +1,47 @@
+{
+  "AWSEBDockerrunVersion": 2,
+  "containerDefinitions": [
+    {
+      "name": "catalogue-service",
+      "image": "ghcr.io/webdevavi/cloudmart-catalogue:latest",
+      "essential": true,
+      "memory": 256,
+      "portMappings": [
+        { "hostPort": 4001, "containerPort": 4001 }
+      ],
+      "environment": [
+        { "name": "PORT", "value": "4001" },
+        { "name": "INSTANCE_ID", "value": "eb-catalogue" }
+      ]
+    },
+    {
+      "name": "orders-service",
+      "image": "ghcr.io/webdevavi/cloudmart-orders:latest",
+      "essential": true,
+      "memory": 256,
+      "portMappings": [
+        { "hostPort": 5001, "containerPort": 5001 }
+      ],
+      "environment": [
+        { "name": "PORT", "value": "5001" },
+        { "name": "INSTANCE_ID", "value": "eb-orders" }
+      ]
+    },
+    {
+      "name": "api-gateway",
+      "image": "ghcr.io/webdevavi/cloudmart-gateway:latest",
+      "essential": true,
+      "memory": 256,
+      "portMappings": [
+        { "hostPort": 80, "containerPort": 3000 }
+      ],
+      "links": ["catalogue-service", "orders-service"],
+      "environment": [
+        { "name": "GATEWAY_PORT", "value": "3000" },
+        { "name": "MANAGE_LOCAL_WORKERS", "value": "false" },
+        { "name": "CATALOGUE_UPSTREAMS", "value": "http://catalogue-service:4001" },
+        { "name": "ORDERS_UPSTREAMS", "value": "http://orders-service:5001" }
+      ]
+    }
+  ]
+}

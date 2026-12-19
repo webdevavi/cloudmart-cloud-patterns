@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="1280" height="560" fill="#ffffff"/>
+  <rect x="0" y="0" width="1280" height="58" fill="#0f172a"/>
+  <text x="28" y="27" fill="#ffffff" font-size="17" font-weight="700">CloudMart Load Testing, Round-Robin Balancing &amp; Auto-Scaling Telemetry</text>
+  <text x="28" y="46" fill="#94a3b8" font-size="11.5">Cloud PaaS (Vercel + Neon): 150 reqs @ 10.86 RPS (0% err)  |  Local Auto-Scaling Cluster: 8061 reqs @ 648.51 RPS (0% err)</text>
+
+  <!-- Panel 1 -->
+  <rect x="24" y="72" width="615" height="295" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="42" y="96" font-size="13.5" font-weight="700" fill="#0f172a">Auto-Scaling Timeline (RPS &amp; Active Replicas)</text>
+  <rect x="405" y="84" width="11" height="10" rx="2" fill="#93c5fd"/><text x="421" y="93" font-size="10.5" fill="#475569">Requests / sec</text>
+  <circle cx="526" cy="89" r="4.5" fill="#0f766e"/><text x="536" y="93" font-size="10.5" fill="#475569">Active Replicas</text>
+  <line x1="70" y1="315" x2="610" y2="315" stroke="#94a3b8"/>
+  <line x1="70" y1="110" x2="70" y2="315" stroke="#94a3b8"/>
+  <rect x="74.0" y="209" width="37.0" height="106" rx="3" fill="#93c5fd"/>
+              <text x="92.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">1s</text>
+<rect x="119.0" y="158" width="37.0" height="157" rx="3" fill="#93c5fd"/>
+              <text x="137.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">2s</text>
+<rect x="164.0" y="148" width="37.0" height="167" rx="3" fill="#93c5fd"/>
+              <text x="182.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">3s</text>
+<rect x="209.0" y="163" width="37.0" height="152" rx="3" fill="#93c5fd"/>
+              <text x="227.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">4s</text>
+<rect x="254.0" y="137" width="37.0" height="178" rx="3" fill="#93c5fd"/>
+              <text x="272.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">5s</text>
+<rect x="299.0" y="136" width="37.0" height="179" rx="3" fill="#93c5fd"/>
+              <text x="317.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">6s</text>
+<rect x="344.0" y="121" width="37.0" height="194" rx="3" fill="#93c5fd"/>
+              <text x="362.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">7s</text>
+<rect x="389.0" y="140" width="37.0" height="175" rx="3" fill="#93c5fd"/>
+              <text x="407.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">8s</text>
+<rect x="434.0" y="134" width="37.0" height="181" rx="3" fill="#93c5fd"/>
+              <text x="452.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">9s</text>
+<rect x="479.0" y="151" width="37.0" height="164" rx="3" fill="#93c5fd"/>
+              <text x="497.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">10s</text>
+<rect x="524.0" y="125" width="37.0" height="190" rx="3" fill="#93c5fd"/>
+              <text x="542.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">11s</text>
+<rect x="569.0" y="115" width="37.0" height="200" rx="3" fill="#93c5fd"/>
+              <text x="587.5" y="331" text-anchor="middle" font-size="10" fill="#64748b">12s</text>
+  <polyline fill="none" stroke="#0f766e" stroke-width="2.6" points="92.5,215 137.5,215 182.5,215 227.5,165 272.5,165 317.5,165 362.5,165 407.5,165 452.5,165 497.5,115 542.5,115 587.5,115"/>
+  <circle cx="92.5" cy="215" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="92.5" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">4</text>
+<circle cx="137.5" cy="215" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="137.5" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">4</text>
+<circle cx="182.5" cy="215" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="182.5" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">4</text>
+<circle cx="227.5" cy="165" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="227.5" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">6</text>
+<circle cx="272.5" cy="165" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="272.5" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">6</text>
+<circle cx="317.5" cy="165" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="317.5" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">6</text>
+<circle cx="362.5" cy="165" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="362.5" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">6</text>
+<circle cx="407.5" cy="165" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="407.5" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">6</text>
+<circle cx="452.5" cy="165" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="452.5" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">6</text>
+<circle cx="497.5" cy="115" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="497.5" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">8</text>
+<circle cx="542.5" cy="115" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="542.5" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">8</text>
+<circle cx="587.5" cy="115" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+              <text x="587.5" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">8</text>
+  <text x="42" y="354" font-size="10.5" fill="#475569">Peak RPS: 789 req/s · Scale-out events recorded: 4</text>
+
+  <!-- Panel 2 -->
+  <rect x="658" y="72" width="598" height="295" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="676" y="96" font-size="13.5" font-weight="700" fill="#0f172a">Load Balancer Traffic Split Across Microservice Replicas</text>
+  <text x="710" y="114" font-size="11.5" font-family="monospace" fill="#0f172a">cat-1</text>
+              <rect x="785" y="102" width="360" height="17" rx="3" fill="#1d4ed8"/>
+              <text x="1152" y="114" font-size="11" font-weight="600" fill="#334155">1735 reqs</text>
+<text x="710" y="142" font-size="11.5" font-family="monospace" fill="#0f172a">cat-2</text>
+              <rect x="785" y="130" width="360" height="17" rx="3" fill="#1d4ed8"/>
+              <text x="1152" y="142" font-size="11" font-weight="600" fill="#334155">1736 reqs</text>
+<text x="710" y="170" font-size="11.5" font-family="monospace" fill="#0f172a">cat-3</text>
+              <rect x="785" y="158" width="225" height="17" rx="3" fill="#1d4ed8"/>
+              <text x="1017" y="170" font-size="11" font-weight="600" fill="#334155">1084 reqs</text>
+<text x="710" y="198" font-size="11.5" font-family="monospace" fill="#0f172a">cat-4</text>
+              <rect x="785" y="186" width="51" height="17" rx="3" fill="#1d4ed8"/>
+              <text x="843" y="198" font-size="11" font-weight="600" fill="#334155">248 reqs</text>
+<text x="710" y="226" font-size="11.5" font-family="monospace" fill="#0f172a">ord-1</text>
+              <rect x="785" y="214" width="244" height="17" rx="3" fill="#d97706"/>
+              <text x="1036" y="226" font-size="11" font-weight="600" fill="#334155">1176 reqs</text>
+<text x="710" y="254" font-size="11.5" font-family="monospace" fill="#0f172a">ord-2</text>
+              <rect x="785" y="242" width="240" height="17" rx="3" fill="#d97706"/>
+              <text x="1032" y="254" font-size="11" font-weight="600" fill="#334155">1158 reqs</text>
+<text x="710" y="282" font-size="11.5" font-family="monospace" fill="#0f172a">ord-3</text>
+              <rect x="785" y="270" width="154" height="17" rx="3" fill="#d97706"/>
+              <text x="946" y="282" font-size="11" font-weight="600" fill="#334155">742 reqs</text>
+<text x="710" y="310" font-size="11.5" font-family="monospace" fill="#0f172a">ord-4</text>
+              <rect x="785" y="298" width="36" height="17" rx="3" fill="#d97706"/>
+              <text x="828" y="310" font-size="11" font-weight="600" fill="#334155">172 reqs</text>
+  <rect x="676" y="338" width="12" height="10" rx="2" fill="#1d4ed8"/><text x="694" y="347" font-size="10.5" fill="#475569">Catalogue Replicas (CQRS Read)</text>
+  <rect x="896" y="338" width="12" height="10" rx="2" fill="#d97706"/><text x="914" y="347" font-size="10.5" fill="#475569">Orders Replicas (CQRS Write/Proj)</text>
+
+  <!-- Panel 3 -->
+  <text x="70" y="408" font-size="13.5" font-weight="700" fill="#0f172a">End-to-End Latency Distribution (Live Vercel + Neon PaaS vs Local Multi-Replica Cluster)</text>
+  <rect x="70" y="425" width="268" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="84" y="447" font-size="11.5" font-weight="700" fill="#475569">p50 Latency</text>
+              <text x="84" y="475" font-size="15" font-weight="700" fill="#1d4ed8">Cloud PaaS: 113 ms</text>
+              <text x="84" y="499" font-size="13" font-weight="600" fill="#0f766e">Multi-Replica LB: 12 ms</text>
+<rect x="360" y="425" width="268" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="374" y="447" font-size="11.5" font-weight="700" fill="#475569">Avg Latency</text>
+              <text x="374" y="475" font-size="15" font-weight="700" fill="#1d4ed8">Cloud PaaS: 1071 ms</text>
+              <text x="374" y="499" font-size="13" font-weight="600" fill="#0f766e">Multi-Replica LB: 17.9 ms</text>
+<rect x="650" y="425" width="268" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="664" y="447" font-size="11.5" font-weight="700" fill="#475569">p95 Latency</text>
+              <text x="664" y="475" font-size="15" font-weight="700" fill="#1d4ed8">Cloud PaaS: 5398 ms</text>
+              <text x="664" y="499" font-size="13" font-weight="600" fill="#0f766e">Multi-Replica LB: 26 ms</text>
+<rect x="940" y="425" width="268" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="954" y="447" font-size="11.5" font-weight="700" fill="#475569">p99 Latency</text>
+              <text x="954" y="475" font-size="15" font-weight="700" fill="#1d4ed8">Cloud PaaS: 6178 ms</text>
+              <text x="954" y="499" font-size="13" font-weight="600" fill="#0f766e">Multi-Replica LB: 174 ms</text>
+</svg>

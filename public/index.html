@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudMart — Cloud-Native Operations Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">CM</div>
+      <div>
+        <h1>CloudMart Cloud-Native Console</h1>
+        <p class="subtitle">Microservices &middot; CQRS &middot; Retry &amp; Circuit Breaker &middot; RBAC &middot; PaaS Lakebase Postgres</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-pill" id="healthBadge">
+        <span class="dot"></span>
+        <span id="healthText">Checking gateway...</span>
+      </div>
+      <div class="role-box">
+        <label for="roleSelect">Active RBAC Role</label>
+        <select id="roleSelect">
+          <option value="admin">admin (Avinash Kumar)</option>
+          <option value="operator">operator (Priya Nair)</option>
+          <option value="customer">customer (Aarav Mehta)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top KPI Strip -->
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span class="kpi-label">Catalogue SKUs (CSV)</span>
+        <strong class="kpi-value" id="kpiSkus">—</strong>
+        <span class="kpi-sub" id="kpiStock">Loading inventory...</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Orders Processed (CQRS)</span>
+        <strong class="kpi-value" id="kpiOrders">—</strong>
+        <span class="kpi-sub" id="kpiRevenue">Revenue: —</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Checkout Conversion (JSON Logs)</span>
+        <strong class="kpi-value" id="kpiConversion">—</strong>
+        <span class="kpi-sub" id="kpiFunnelSub">From behaviour bucket logs</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Orders Circuit Breaker</span>
+        <strong class="kpi-value" id="kpiCbState">CLOSED</strong>
+        <span class="kpi-sub" id="kpiCbMeta">0 failures &middot; 0 retries</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Gateway Latency (p50 / p95)</span>
+        <strong class="kpi-value" id="kpiLatency">—</strong>
+        <span class="kpi-sub" id="kpiDbInfo">PaaS DB connecting...</span>
+      </article>
+    </section>
+
+    <!-- Main 2-column grid -->
+    <div class="main-grid">
+      <!-- Left column: Product Catalogue & Orders -->
+      <div class="col-left">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Product Catalogue (CQRS Read Model)</h2>
+              <p class="hint">Ingested from on-prem <code>product_catalogue.csv</code> into PaaS Postgres with 5s read cache.</p>
+            </div>
+            <div class="toolbar">
+              <select id="categoryFilter">
+                <option value="ALL">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Home">Home</option>
+                <option value="Apparel">Apparel</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Fitness">Fitness</option>
+              </select>
+              <input id="searchInput" type="search" placeholder="Search SKU or name..." />
+              <button class="btn secondary" id="btnIngestCsv">Re-sync CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price (INR)</th>
+                  <th>Stock</th>
+                  <th>Warehouse</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="catalogueBody">
+                <tr><td colspan="7" class="muted">Loading catalogue...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Recent Customer Orders (CQRS Projection)</h2>
+              <p class="hint">Writes go to normalized <code>orders</code>; dashboard reads from <code>order_read_projection</code>.</p>
+            </div>
+            <div class="toolbar">
+              <button class="btn secondary" id="btnRefreshOrders">Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Total (INR)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody">
+                <tr><td colspan="6" class="muted">Loading orders...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right column: Order Command, Resilience, Funnel, RBAC & Replicas -->
+      <div class="col-right">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Place Order (REST Command API)</h2>
+              <p class="hint">Protected by JWT RBAC, Retry with backoff, and Circuit Breaker.</p>
+            </div>
+          </div>
+          <form id="orderForm" class="order-form">
+            <div class="field">
+              <label for="orderSku">Product SKU</label>
+              <select id="orderSku"></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="orderQty">Quantity</label>
+                <input id="orderQty" type="number" min="1" max="10" value="1" />
+              </div>
+              <div class="field">
+                <label for="orderCustomer">Customer ID</label>
+                <input id="orderCustomer" type="text" value="cust-101" />
+              </div>
+            </div>
+            <button type="submit" class="btn primary">Submit Order (POST /api/v1/orders)</button>
+          </form>
+          <div id="actionFeedback" class="feedback hidden"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Resilience Controls (Retry &amp; Circuit Breaker)</h2>
+              <p class="hint">Inject transient 503 faults into Orders service to observe retries and circuit opening.</p>
+            </div>
+          </div>
+          <div class="cb-status-grid">
+            <div>
+              <span class="mini-label">Orders Breaker</span>
+              <span class="badge" id="cbBadgeOrders">CLOSED</span>
+            </div>
+            <div>
+              <span class="mini-label">Retries Triggered</span>
+              <strong id="cbRetries">0</strong>
+            </div>
+            <div>
+              <span class="mini-label">Short-Circuited</span>
+              <strong id="cbShortCircuited">0</strong>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn warn" id="btnInjectFault">Inject 100% Fault</button>
+            <button class="btn secondary" id="btnBurstOrders">Send 5 Test Requests</button>
+            <button class="btn success" id="btnRecover">Restore &amp; Reset</button>
+          </div>
+          <div id="chaosLog" class="code-log">Ready. Switch role to operator/admin to run fault injection tests.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>User Behaviour Funnel (JSON Logs)</h2>
+              <p class="hint">Aggregated from <code>user_behaviour_logs.json</code>.</p>
+            </div>
+            <button class="btn secondary" id="btnIngestLogs">Ingest JSON</button>
+          </div>
+          <div id="funnelBars" class="funnel-bars"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Active Replicas &amp; Traffic Distribution</h2>
+              <p class="hint" id="scalingPolicyText">Auto-scaling pool status</p>
+            </div>
+          </div>
+          <div id="replicasView" class="replica-list"></div>
+          <h3 class="sub-heading">Recent RBAC Audit Trail</h3>
+          <div id="auditList" class="audit-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

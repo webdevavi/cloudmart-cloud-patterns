@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="780" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1280" height="68" fill="#0f172a"/>
+  <text x="32" y="31" fill="#ffffff" font-size="20" font-weight="700">CloudMart Reference Cloud-Native Architecture</text>
+  <text x="32" y="52" fill="#94a3b8" font-size="12.5">Modernisation from Monolith to Dockerised Microservices + PaaS Lakebase Postgres (Neon) &amp; Vercel Edge</text>
+
+  <!-- Pattern Legend Pills in Header -->
+  <rect x="745" y="18" width="115" height="28" rx="14" fill="#1e3a8a"/>
+  <text x="802" y="36" text-anchor="middle" fill="#dbeafe" font-size="11" font-weight="600">API Gateway</text>
+  <rect x="868" y="18" width="102" height="28" rx="14" fill="#134e4a"/>
+  <text x="919" y="36" text-anchor="middle" fill="#ccfbf1" font-size="11" font-weight="600">CQRS Split</text>
+  <rect x="978" y="18" width="142" height="28" rx="14" fill="#78350f"/>
+  <text x="1049" y="36" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="600">Retry &amp; Breaker</text>
+  <rect x="1128" y="18" width="124" height="28" rx="14" fill="#4c1d95"/>
+  <text x="1190" y="36" text-anchor="middle" fill="#ede9fe" font-size="11" font-weight="600">RBAC + Isolation</text>
+
+  <!-- LAYER 1: CLIENTS & EXTERNAL DATA SOURCES (Left) -->
+  <rect x="24" y="92" width="225" height="535" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="40" y="118" fill="#0f172a" font-size="13" font-weight="700">1. Clients &amp; Datasets</text>
+
+  <!-- Client Box -->
+  <rect x="40" y="136" width="193" height="96" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="54" y="158" fill="#1e3a8a" font-size="12.5" font-weight="700">Web Operations Console</text>
+  <text x="54" y="176" fill="#334155" font-size="11">Browser SPA (HTML/JS)</text>
+  <text x="54" y="192" fill="#334155" font-size="11">Admin / Operator / Customer</text>
+  <text x="54" y="208" fill="#1d4ed8" font-size="10.5" font-weight="600">HTTPS + Bearer JWT</text>
+
+  <!-- Load Tester Box -->
+  <rect x="40" y="246" width="193" height="72" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="54" y="268" fill="#0f172a" font-size="12" font-weight="700">Load Generator</text>
+  <text x="54" y="285" fill="#475569" font-size="11">Node Concurrent VUs / Locust</text>
+  <text x="54" y="302" fill="#475569" font-size="10.5">Mixed Read/Write Stress Test</text>
+
+  <!-- Dataset 1 -->
+  <rect x="40" y="340" width="193" height="76" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="54" y="361" fill="#065f46" font-size="11.5" font-weight="700">Dataset 1: On-Prem CSV</text>
+  <text x="54" y="378" fill="#334155" font-size="10.5">product_catalogue.csv</text>
+  <text x="54" y="394" fill="#334155" font-size="10.5">30 SKUs · 3 Warehouses (S3)</text>
+
+  <!-- Dataset 2 -->
+  <rect x="40" y="428" width="193" height="76" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="54" y="449" fill="#065f46" font-size="11.5" font-weight="700">Dataset 2: Orders REST API</text>
+  <text x="54" y="466" fill="#334155" font-size="10.5">POST /api/v1/orders</text>
+  <text x="54" y="482" fill="#334155" font-size="10.5">Real-time Order Stream</text>
+
+  <!-- Dataset 3 -->
+  <rect x="40" y="516" width="193" height="84" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="54" y="537" fill="#065f46" font-size="11.5" font-weight="700">Dataset 3: Behaviour Logs</text>
+  <text x="54" y="554" fill="#334155" font-size="10.5">user_behaviour_logs.json</text>
+  <text x="54" y="570" fill="#334155" font-size="10.5">40 Clickstream Events</text>
+  <text x="54" y="586" fill="#0f766e" font-size="10" font-weight="600">Cloud Object Storage Bucket</text>
+
+  <!-- LAYER 2: EDGE LOAD BALANCER & API GATEWAY -->
+  <rect x="284" y="92" width="235" height="535" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="300" y="118" fill="#1e3a8a" font-size="13" font-weight="700">2. Edge ALB &amp; API Gateway</text>
+
+  <!-- ALB Box -->
+  <rect x="300" y="136" width="203" height="106" rx="8" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="312" y="157" fill="#1e3a8a" font-size="12" font-weight="700">Application Load Balancer</text>
+  <text x="312" y="174" fill="#1e40af" font-size="10.5">Nginx ALB / Vercel Edge</text>
+  <text x="312" y="191" fill="#334155" font-size="10.5">• TLS Termination &amp; Headers</text>
+  <text x="312" y="207" fill="#334155" font-size="10.5">• Sliding-Window Rate Limit</text>
+  <text x="312" y="223" fill="#334155" font-size="10.5">• Round-Robin / Least-Conn</text>
+
+  <!-- Pattern Badge: Security -->
+  <rect x="300" y="258" width="203" height="114" rx="8" fill="#f5f3ff" stroke="#a78bfa"/>
+  <text x="312" y="279" fill="#5b21b6" font-size="12" font-weight="700">[Pattern] JWT RBAC Guard</text>
+  <text x="312" y="297" fill="#334155" font-size="10.5">• HMAC-SHA256 Token Verify</text>
+  <text x="312" y="313" fill="#334155" font-size="10.5">• Roles: customer, operator,</text>
+  <text x="312" y="328" fill="#334155" font-size="10.5">  admin (401 / 403 enforced)</text>
+  <text x="312" y="344" fill="#334155" font-size="10.5">• Audit Trail on every decision</text>
+
+  <!-- Pattern Badge: Resilience -->
+  <rect x="300" y="388" width="203" height="122" rx="8" fill="#fffbeb" stroke="#fbbf24"/>
+  <text x="312" y="409" fill="#92400e" font-size="12" font-weight="700">[Pattern] Retry + Breaker</text>
+  <text x="312" y="427" fill="#334155" font-size="10.5">• Exp. Backoff + Jitter (3x)</text>
+  <text x="312" y="443" fill="#334155" font-size="10.5">• Circuit Breaker State Machine</text>
+  <text x="312" y="459" fill="#334155" font-size="10.5">  CLOSED → OPEN → HALF_OPEN</text>
+  <text x="312" y="475" fill="#334155" font-size="10.5">• Graceful Fallback (HTTP 202</text>
+  <text x="312" y="491" fill="#334155" font-size="10.5">  Queued / Cached Degradation)</text>
+
+  <!-- Auto-Scaler Controller -->
+  <rect x="300" y="526" width="203" height="84" rx="8" fill="#f0fdfa" stroke="#2dd4bf"/>
+  <text x="312" y="547" fill="#115e59" font-size="12" font-weight="700">[Pattern] Auto-Scaler</text>
+  <text x="312" y="565" fill="#334155" font-size="10.5">Target Tracking (RPS / CPU)</text>
+  <text x="312" y="581" fill="#334155" font-size="10.5">Min: 2 → Max: 4 Replicas</text>
+  <text x="312" y="597" fill="#0f766e" font-size="10" font-weight="600">Vercel Fluid / AWS ASG</text>
+
+  <!-- LAYER 3: CONTAINERISED MICROSERVICES (Center-Right) -->
+  <rect x="556" y="92" width="356" height="535" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6,4" filter="url(#shadow)"/>
+  <text x="572" y="118" fill="#0f766e" font-size="13" font-weight="700">3. Containerised Microservices (Docker / PaaS)</text>
+  <text x="572" y="135" fill="#64748b" font-size="11">12-Factor App · Non-Root Alpine Containers · cap_drop: ALL · Healthchecks</text>
+
+  <!-- Catalogue Service Group -->
+  <rect x="572" y="152" width="324" height="190" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <text x="586" y="174" fill="#115e59" font-size="12.5" font-weight="700">Catalogue Microservice  [CQRS Read Side]</text>
+  <text x="586" y="191" fill="#475569" font-size="10.5">GET /products · GET /products/:sku · POST /ingest/csv</text>
+
+  <!-- Replicas -->
+  <rect x="586" y="204" width="142" height="72" rx="7" fill="#ffffff" stroke="#14b8a6"/>
+  <text x="598" y="224" fill="#0f172a" font-size="11.5" font-weight="700">Replica: cat-1</text>
+  <text x="598" y="240" fill="#475569" font-size="10">Docker :4001 (non-root)</text>
+  <text x="598" y="256" fill="#0f766e" font-size="10" font-weight="600">5s TTL Read Cache</text>
+
+  <rect x="740" y="204" width="142" height="72" rx="7" fill="#ffffff" stroke="#14b8a6"/>
+  <text x="752" y="224" fill="#0f172a" font-size="11.5" font-weight="700">Replica: cat-2..4</text>
+  <text x="752" y="240" fill="#475569" font-size="10">Auto-Scaled Pool</text>
+  <text x="752" y="256" fill="#0f766e" font-size="10" font-weight="600">/health &amp; /metrics</text>
+
+  <rect x="586" y="286" width="296" height="44" rx="6" fill="#ccfbf1"/>
+  <text x="598" y="305" fill="#134e4a" font-size="10.5" font-weight="600">[Pattern] Cache-Aside + CSV ETL Ingestion</text>
+  <text x="598" y="321" fill="#115e59" font-size="10">Serves high-frequency catalogue reads without DB saturation</text>
+
+  <!-- Orders & Analytics Service Group -->
+  <rect x="572" y="358" width="324" height="252" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="586" y="380" fill="#9a3412" font-size="12.5" font-weight="700">Orders &amp; Analytics Service  [CQRS Cmd + Query]</text>
+  <text x="586" y="397" fill="#475569" font-size="10.5">POST /orders · GET /orders/summary · /analytics/funnel</text>
+
+  <!-- Replicas -->
+  <rect x="586" y="410" width="142" height="76" rx="7" fill="#ffffff" stroke="#f97316"/>
+  <text x="598" y="430" fill="#0f172a" font-size="11.5" font-weight="700">Replica: ord-1</text>
+  <text x="598" y="446" fill="#475569" font-size="10">Docker :5001 (non-root)</text>
+  <text x="598" y="462" fill="#c2410c" font-size="10" font-weight="600">Command + Projection</text>
+
+  <rect x="740" y="410" width="142" height="76" rx="7" fill="#ffffff" stroke="#f97316"/>
+  <text x="752" y="430" fill="#0f172a" font-size="11.5" font-weight="700">Replica: ord-2..4</text>
+  <text x="752" y="446" fill="#475569" font-size="10">Auto-Scaled Pool</text>
+  <text x="752" y="462" fill="#c2410c" font-size="10" font-weight="600">Chaos Fault Hook</text>
+
+  <rect x="586" y="498" width="296" height="98" rx="6" fill="#ffedd5"/>
+  <text x="598" y="517" fill="#9a3412" font-size="10.5" font-weight="700">[Pattern] CQRS Write/Read Separation</text>
+  <text x="598" y="534" fill="#7c2d12" font-size="10">• Command: validates stock, decrements inventory, writes</text>
+  <text x="598" y="548" fill="#7c2d12" font-size="10">  normalized `orders` table</text>
+  <text x="598" y="564" fill="#7c2d12" font-size="10">• Query: reads denormalized `order_read_projection`</text>
+  <text x="598" y="578" fill="#7c2d12" font-size="10">  + JSON clickstream funnel aggregates (zero JOINs)</text>
+
+  <!-- LAYER 4: PAAS DATA & OBSERVABILITY (Right) -->
+  <rect x="948" y="92" width="308" height="535" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="964" y="118" fill="#0f172a" font-size="13" font-weight="700">4. PaaS Data &amp; Observability</text>
+
+  <!-- Neon Lakebase Postgres -->
+  <rect x="964" y="136" width="276" height="252" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="978" y="159" fill="#1e3a8a" font-size="12.5" font-weight="700">Lakebase Postgres (Neon PaaS)</text>
+  <text x="978" y="176" fill="#1d4ed8" font-size="10.5">PostgreSQL 18 · aws-ap-southeast-1</text>
+  <text x="978" y="192" fill="#475569" font-size="10">Pooled Endpoint (-pooler) · Scale-to-Zero</text>
+
+  <rect x="978" y="204" width="248" height="32" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="988" y="224" fill="#0f172a" font-size="11" font-family="monospace">products (CSV Catalogue)</text>
+
+  <rect x="978" y="242" width="248" height="32" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="988" y="262" fill="#0f172a" font-size="11" font-family="monospace">orders (CQRS Write Model)</text>
+
+  <rect x="978" y="280" width="248" height="32" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="988" y="300" fill="#0f172a" font-size="11" font-family="monospace">order_read_projection (Query)</text>
+
+  <rect x="978" y="318" width="248" height="28" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="988" y="336" fill="#0f172a" font-size="11" font-family="monospace">user_behaviour_logs (JSON)</text>
+
+  <rect x="978" y="352" width="248" height="26" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="988" y="369" fill="#5b21b6" font-size="10.5" font-family="monospace">audit_logs (RBAC Security)</text>
+
+  <!-- Observability & Monitoring -->
+  <rect x="964" y="404" width="276" height="206" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="978" y="427" fill="#0f172a" font-size="12.5" font-weight="700">Monitoring &amp; Telemetry</text>
+  <text x="978" y="444" fill="#475569" font-size="10.5">CloudWatch / Telemetry API</text>
+  <text x="978" y="466" fill="#334155" font-size="10.5">• Latency Percentiles (p50 / p95 / p99)</text>
+  <text x="978" y="484" fill="#334155" font-size="10.5">• Rolling 10s RPS &amp; Replica Hit Split</text>
+  <text x="978" y="502" fill="#334155" font-size="10.5">• Circuit Breaker State Transitions</text>
+  <text x="978" y="520" fill="#334155" font-size="10.5">• Auto-Scale Out / Scale In Events</text>
+  <text x="978" y="538" fill="#334155" font-size="10.5">• RBAC Allow / Deny Audit Stream</text>
+  <rect x="978" y="556" width="248" height="38" rx="6" fill="#e2e8f0"/>
+  <text x="988" y="572" fill="#0f172a" font-size="10.5" font-weight="600">Structured JSON Logs (stdout)</text>
+  <text x="988" y="586" fill="#475569" font-size="10">12-Factor Factor XI compliance</text>
+
+  <!-- LAYER 5: CI/CD PIPELINE FOOTER STRIP -->
+  <rect x="24" y="646" width="1232" height="110" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+  <text x="44" y="672" fill="#ffffff" font-size="13" font-weight="700">5. Automated CI/CD &amp; Container Delivery Pipeline (GitHub Actions → Docker / Vercel PaaS)</text>
+
+  <rect x="44" y="688" width="210" height="50" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="149" y="710" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">Git Push (main)</text>
+  <text x="149" y="726" text-anchor="middle" fill="#94a3b8" font-size="10">GitHub Repository</text>
+
+  <rect x="290" y="688" width="210" height="50" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="395" y="710" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">Integration Tests</text>
+  <text x="395" y="726" text-anchor="middle" fill="#94a3b8" font-size="10">CQRS · RBAC · Retry · Breaker</text>
+
+  <rect x="536" y="688" width="210" height="50" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="641" y="710" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">Docker Multi-Build</text>
+  <text x="641" y="726" text-anchor="middle" fill="#94a3b8" font-size="10">3 Alpine Non-Root Images</text>
+
+  <rect x="782" y="688" width="210" height="50" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="887" y="710" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">Compose Smoke Test</text>
+  <text x="887" y="726" text-anchor="middle" fill="#94a3b8" font-size="10">Nginx ALB + 4 Replicas + PG</text>
+
+  <rect x="1028" y="688" width="208" height="50" rx="7" fill="#1d4ed8" stroke="#60a5fa"/>
+  <text x="1132" y="710" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">PaaS Cloud Deploy</text>
+  <text x="1132" y="726" text-anchor="middle" fill="#dbeafe" font-size="10">Vercel + Neon / Elastic Beanstalk</text>
+
+  <!-- CI/CD arrows -->
+  <line x1="254" y1="713" x2="288" y2="713" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="500" y1="713" x2="534" y2="713" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="746" y1="713" x2="780" y2="713" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="992" y1="713" x2="1026" y2="713" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Flow Arrows Between Layers -->
+  <!-- Clients -> ALB -->
+  <line x1="233" y1="184" x2="296" y2="184" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <!-- Load Tester -> ALB -->
+  <line x1="233" y1="282" x2="296" y2="210" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <!-- Datasets -> Gateway -->
+  <line x1="233" y1="378" x2="296" y2="330" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="233" y1="466" x2="296" y2="445" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="233" y1="558" x2="296" y2="480" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <!-- Gateway -> Catalogue Service -->
+  <line x1="503" y1="210" x2="568" y2="236" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <!-- Gateway -> Orders Service -->
+  <line x1="503" y1="448" x2="568" y2="448" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Catalogue -> Neon Postgres -->
+  <line x1="896" y1="236" x2="960" y2="224" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <!-- Orders -> Neon Postgres -->
+  <line x1="896" y1="448" x2="960" y2="296" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <!-- Services -> Telemetry -->
+  <line x1="896" y1="535" x2="960" y2="495" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+</svg>

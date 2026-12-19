@@ -1,0 +1,159 @@
+{
+  "target": "http://127.0.0.1:3400",
+  "executedAt": "2026-12-19T03:48:39.658Z",
+  "concurrency": 12,
+  "durationSec": 12.43,
+  "totalRequests": 8061,
+  "throughputRps": 648.51,
+  "errorCount": 0,
+  "errorRatePct": 0,
+  "latencyMs": {
+    "min": 3,
+    "avg": 17.9,
+    "p50": 12,
+    "p95": 26,
+    "p99": 174,
+    "max": 528
+  },
+  "statusCounts": {
+    "200": 7590,
+    "201": 461,
+    "202": 10
+  },
+  "instanceDistribution": {
+    "cat-1": 1735,
+    "cat-2": 1736,
+    "ord-1": 1176,
+    "ord-2": 1158,
+    "api-gateway": 10,
+    "ord-3": 742,
+    "cat-3": 1084,
+    "cat-4": 248,
+    "ord-4": 172
+  },
+  "timeline": [
+    {
+      "sec": 1,
+      "elapsedSec": 1,
+      "rps": 417,
+      "p95Ms": 47,
+      "activeReplicas": 4
+    },
+    {
+      "sec": 2,
+      "elapsedSec": 2,
+      "rps": 621,
+      "p95Ms": 26,
+      "activeReplicas": 4
+    },
+    {
+      "sec": 3,
+      "elapsedSec": 3,
+      "rps": 658,
+      "p95Ms": 23,
+      "activeReplicas": 4
+    },
+    {
+      "sec": 4,
+      "elapsedSec": 4,
+      "rps": 601,
+      "p95Ms": 28,
+      "activeReplicas": 6
+    },
+    {
+      "sec": 5,
+      "elapsedSec": 5,
+      "rps": 702,
+      "p95Ms": 24,
+      "activeReplicas": 6
+    },
+    {
+      "sec": 6,
+      "elapsedSec": 6,
+      "rps": 708,
+      "p95Ms": 20,
+      "activeReplicas": 6
+    },
+    {
+      "sec": 7,
+      "elapsedSec": 7,
+      "rps": 764,
+      "p95Ms": 22,
+      "activeReplicas": 6
+    },
+    {
+      "sec": 8,
+      "elapsedSec": 8,
+      "rps": 689,
+      "p95Ms": 24,
+      "activeReplicas": 6
+    },
+    {
+      "sec": 9,
+      "elapsedSec": 9,
+      "rps": 713,
+      "p95Ms": 22,
+      "activeReplicas": 6
+    },
+    {
+      "sec": 10,
+      "elapsedSec": 10,
+      "rps": 647,
+      "p95Ms": 29,
+      "activeReplicas": 8
+    },
+    {
+      "sec": 11,
+      "elapsedSec": 11,
+      "rps": 749,
+      "p95Ms": 19,
+      "activeReplicas": 8
+    },
+    {
+      "sec": 12,
+      "elapsedSec": 12,
+      "rps": 789,
+      "p95Ms": 20,
+      "activeReplicas": 8
+    }
+  ],
+  "scaleEvents": [
+    {
+      "service": "orders",
+      "action": "SCALE_OUT",
+      "replicas": 4,
+      "instanceId": "ord-4",
+      "triggerRps": 634.2,
+      "at": "2026-12-19T03:48:36.837Z"
+    },
+    {
+      "service": "catalogue",
+      "action": "SCALE_OUT",
+      "replicas": 4,
+      "instanceId": "cat-4",
+      "triggerRps": 634.2,
+      "at": "2026-12-19T03:48:36.830Z"
+    },
+    {
+      "service": "orders",
+      "action": "SCALE_OUT",
+      "replicas": 3,
+      "instanceId": "ord-3",
+      "triggerRps": 211.9,
+      "at": "2026-12-19T03:48:30.834Z"
+    },
+    {
+      "service": "catalogue",
+      "action": "SCALE_OUT",
+      "replicas": 3,
+      "instanceId": "cat-3",
+      "triggerRps": 211.9,
+      "at": "2026-12-19T03:48:30.829Z"
+    }
+  ],
+  "database": {
+    "engine": "SQLite (WAL local fallback)",
+    "provider": "Local Development",
+    "pooled": false
+  }
+}

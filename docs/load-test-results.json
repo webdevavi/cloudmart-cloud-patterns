@@ -1,0 +1,130 @@
+{
+  "target": "https://cloudmart-cloud-patterns.vercel.app",
+  "executedAt": "2026-12-19T03:48:23.822Z",
+  "concurrency": 12,
+  "durationSec": 13.81,
+  "totalRequests": 150,
+  "throughputRps": 10.86,
+  "errorCount": 0,
+  "errorRatePct": 0,
+  "latencyMs": {
+    "min": 11,
+    "avg": 1071,
+    "p50": 113,
+    "p95": 5398,
+    "p99": 6178,
+    "max": 6430
+  },
+  "statusCounts": {
+    "200": 140,
+    "201": 10
+  },
+  "instanceDistribution": {
+    "vercel-fn-sin1-f1jy": 5,
+    "vercel-fn-sin1-yl2t": 49,
+    "vercel-fn-sin1-p2fx": 16,
+    "vercel-fn-sin1-dhk3": 10,
+    "vercel-fn-sin1-wigq": 57,
+    "vercel-fn-sin1-tjno": 7,
+    "vercel-fn-sin1-28e8": 6
+  },
+  "timeline": [
+    {
+      "sec": 1,
+      "elapsedSec": 1,
+      "rps": 10,
+      "p95Ms": 982,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 2,
+      "elapsedSec": 2,
+      "rps": 7,
+      "p95Ms": 1045,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 3,
+      "elapsedSec": 3,
+      "rps": 14,
+      "p95Ms": 2102,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 4,
+      "elapsedSec": 4,
+      "rps": 0,
+      "p95Ms": 0,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 5,
+      "elapsedSec": 5,
+      "rps": 3,
+      "p95Ms": 2155,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 6,
+      "elapsedSec": 6,
+      "rps": 24,
+      "p95Ms": 3131,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 7,
+      "elapsedSec": 7,
+      "rps": 0,
+      "p95Ms": 0,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 8,
+      "elapsedSec": 8,
+      "rps": 2,
+      "p95Ms": 5398,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 9,
+      "elapsedSec": 9,
+      "rps": 2,
+      "p95Ms": 6430,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 10,
+      "elapsedSec": 10,
+      "rps": 0,
+      "p95Ms": 0,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 11,
+      "elapsedSec": 11,
+      "rps": 6,
+      "p95Ms": 5422,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 12,
+      "elapsedSec": 12,
+      "rps": 70,
+      "p95Ms": 6004,
+      "activeReplicas": 2
+    },
+    {
+      "sec": 13,
+      "elapsedSec": 13,
+      "rps": 2,
+      "p95Ms": 1486,
+      "activeReplicas": 0
+    }
+  ],
+  "scaleEvents": [],
+  "database": {
+    "engine": "PostgreSQL 18 (Lakebase Postgres)",
+    "provider": "Neon PaaS (aws-ap-southeast-1)",
+    "pooled": true
+  }
+}
